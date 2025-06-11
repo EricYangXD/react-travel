@@ -18,12 +18,21 @@ class HeaderComponent extends React.Component<RouteComponentProps, HeaderState> 
   constructor(props: RouteComponentProps) {
     super(props);
 
+    // 初始化state
     const storeState = store.getState();
-    console.log(storeState);
+
     this.state = {
       language: storeState.language,
       languageList: storeState.languageList,
     };
+    // 订阅store
+    store.subscribe(() => {
+      const storeState = store.getState();
+      this.setState({
+        language: storeState.language,
+        // languageList: storeState.languageList,
+      });
+    });
   }
 
   // menuClickHandler = (e: React.MouseEvent<HTMLButtonElement>) => {
