@@ -1,6 +1,6 @@
 import React from "react";
 import styles from "./HomePage.module.css";
-import { Header, Footer, SideMenu, Carousel, ProductCollection, Cooperation } from "../../components";
+import { Header, HeaderClass, Footer, SideMenu, Carousel, ProductCollection, Cooperation } from "../../components";
 import { Row, Col, Typography } from "antd";
 import { productList1, productList2, productList3 } from "./mockups";
 import sideImage1 from "../../assets/images/sider_2019_02-04.png";
@@ -8,12 +8,14 @@ import sideImage2 from "../../assets/images/sider_2019_02-04-2.png";
 import sideImage3 from "../../assets/images/sider_2019_12-09.png";
 import withRouter, { RouteComponentProps } from "../../utils/withRouter";
 
+// 演示在类组件中使用redux
 class HomePageComponent extends React.Component<RouteComponentProps> {
   render() {
     console.log(this.props);
     return (
       <>
-        <Header />
+        {/* <Header /> */}
+        <HeaderClass />
         {/* content area */}
         <div className={styles["page-content"]}>
           <Row style={{ marginTop: 20 }}>
