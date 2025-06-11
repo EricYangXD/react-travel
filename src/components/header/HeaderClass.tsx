@@ -1,19 +1,69 @@
 import React from "react";
 import logo from "../../assets/logo.svg";
 import styles from "./Header.module.css";
-import { Layout, Typography, Input, Menu, Button, Dropdown } from "antd";
+import { Layout, Typography, Input, Menu, Button, Dropdown, message, MenuProps } from "antd";
 import { GlobalOutlined } from "@ant-design/icons";
 // import { useLocation, useParams, useHref, useNavigate, useNavigation, useBeforeUnload } from "react-router-dom";
 import withRouter, { RouteComponentProps } from "../../utils/withRouter";
+import store from "../../redux/store";
+import { LanguageState } from "../../redux/reducers/languageReducer";
 
-class HeaderComponent extends React.Component<RouteComponentProps> {
-  render() {
-    // const location = useLocation();
-    // const history = useHistory();
-    // const { path, url } = useRouteMatch();
-    // const { id } = useParams<{ id: string }>();
+interface HeaderState extends LanguageState {}
+// {
+//   language: "zh" | "en";
+//   languageList: { name: string; code: string }[];
+// }
 
+class HeaderComponent extends React.Component<RouteComponentProps, HeaderState> {
+  constructor(props: RouteComponentProps) {
+    super(props);
+
+    const storeState = store.getState();
+    console.log(storeState);
+    this.state = {
+      language: storeState.language,
+      languageList: storeState.languageList,
+    };
+  }
+
+  // menuClickHandler = (e: React.MouseEvent<HTMLButtonElement>) => {
+  //   console.log(e);
+  //   // this.setState({
+  //   //   language: e.key,
+  //   // });
+  // };
+
+  // menuClickHandler = (e) => {
+  //   console.log(e);
+  //   const action = {
+  //     type: "change_language",
+  //     payload: e.key,
+  //   };
+  //   store.dispatch(action);
+  // };
+
+  // handleButtonClick = (e: React.MouseEvent<HTMLButtonElement>) => {
+  //   message.info("Click on left button.");
+  //   console.log("click left button", e);
+  // };
+
+  handleMenuClick: MenuProps["onClick"] = (e) => {
+    message.info("Click on menu item. " + e.key);
+    // this.setState({ language: e.key as "zh" | "en" });
+    const actionType = "CHANGE_LANGUAGE";
+    // const action = changeLanguageActionCreator();
+    const action = {
+      type: actionType,
+      payload: e.key as "zh" | "en",
+    };
+    store.dispatch(action);
+  };
+
+  render(): React.ReactNode {
     const navigate = this.props.navigate;
+    const { language, languageList } = this.state;
+    console.log(language);
+    console.log(languageList);
 
     return (
       <>
@@ -24,13 +74,24 @@ class HeaderComponent extends React.Component<RouteComponentProps> {
             <Dropdown.Button
               style={{ display: "contents" }}
               menu={{
-                items: [
-                  { key: "1", label: "中文" },
-                  { key: "2", label: "English" },
-                ],
+                items: languageList.map((item) => ({
+                  key: item.code,
+                  label: item.name,
+                })),
+                onClick: this.handleMenuClick,
               }}
+              // onClick={this.handleButtonClick}
+              // trigger={["click", "hover"]}
+              // overlay={
+              //   <Menu
+              //     onClick={this.menuClickHandler}
+              //     items={this.state.languageList.map((l) => {
+              //       return { key: l.code, label: l.name };
+              //     })}
+              //   />
+              // }
               icon={<GlobalOutlined />}>
-              语言
+              {language === "zh" ? "中文" : "English"}
             </Dropdown.Button>
             <Button.Group className={styles["button-group"]}>
               <Button onClick={() => navigate("/register")}>注册</Button>

@@ -1,5 +1,7 @@
+import { CHANGE_LANGUAGE } from "../actions";
+
 export interface LanguageState {
-  language: string;
+  language: "zh" | "en";
   languageList: { name: string; code: string }[];
 }
 
@@ -17,9 +19,10 @@ const initState: LanguageState = {
 };
 
 export const languageReducer = (state: LanguageState = initState, action: LanguageAction) => {
+  console.log(state, action);
   switch (action.type) {
-    case "CHANGE_LANGUAGE":
-      return { ...state, language: action.payload };
+    case CHANGE_LANGUAGE:
+      return { ...state, language: action.payload as "zh" | "en" };
     default:
       return state;
   }
