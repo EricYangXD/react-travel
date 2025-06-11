@@ -10,5 +10,5 @@ export const DetailPage: React.FC<RouteComponentProps<MatchParams>> = ({ match, 
   console.log(location);
   console.log(history);
 
-  return <div>Detail Page</div>;
+  return <div>Detail Page id: {match.params.id}</div>;
 };
