@@ -1,13 +1,13 @@
 import React from "react";
 import { Image, Typography } from "antd";
 import { Link } from "react-router-dom";
-import withRouter from "../../utils/withRouter";
+import withRouter, { RouteComponentProps } from "../../utils/withRouter";
 
-export interface RouteComponentProps {
-  location: Record<string, unknown>;
-  navigate: () => void;
-  params: Record<string, unknown>;
-}
+// export interface RouteComponentProps {
+//   location: Record<string, unknown>;
+//   navigate: () => void;
+//   params: Record<string, unknown>;
+// }
 
 interface PropsType extends RouteComponentProps {
   id: string | number;
@@ -23,9 +23,9 @@ export const ProductImageComponent: React.FC<PropsType> = ({
   imageSrc,
   price,
   title,
-  location,
+  // location,
   navigate,
-  params,
+  // params,
 }) => {
   return (
     // <div onClick={() => history.push(`/detail/${id}`)}>

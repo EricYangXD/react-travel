@@ -1,5 +1,9 @@
 import React from "react";
-import { useLocation, useNavigate, useParams } from "react-router-dom";
+import { useLocation, useNavigate, useParams, NavigateFunction } from "react-router-dom";
+
+export interface RouteComponentProps {
+  navigate: NavigateFunction;
+}
 
 function withRouter(Component: React.ComponentType<any> | React.FC<any>) {
   function ComponentWithRouterProp(props: Record<string, unknown>) {

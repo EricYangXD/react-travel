@@ -13,7 +13,7 @@ function App() {
           <Route path="/home" element={<HomePage />} />
           <Route path="/signin" element={<SignInPage />} />
           <Route path="/register" element={<RegisterPage />} />
-          <Route path="//detail/:id" element={<DetailPage />} />
+          <Route path="/detail/:id" element={<DetailPage />} />
           {/* <Route path={"/detail/:id" as const}>{(match) => <DetailPage id={match.params.id} />}</Route> */}
           <Route path="**" element={<NotFoundPage />} />
         </Routes>
