@@ -1,6 +1,6 @@
 import React from "react";
 import { Image, Typography } from "antd";
-import { withRouter, RouteComponentProps } from "react-router-dom";
+import { withRouter, RouteComponentProps, Link } from "react-router-dom";
 
 interface PropsType extends RouteComponentProps {
   id: string | number;
@@ -21,11 +21,12 @@ export const ProductImageComponent: React.FC<PropsType> = ({
   location,
 }) => {
   return (
-    <div onClick={() => history.push(`/detail/${id}`)}>
+    // <div onClick={() => history.push(`/detail/${id}`)}>
+    <Link to={`/detail/${id}`}>
       {size === "large" ? (
-        <Image src={imageSrc} height={285} width={460} preview={false} />
+        <Image src={imageSrc} height={285} width={460} />
       ) : (
-        <Image src={imageSrc} height={120} width={228} preview={false} />
+        <Image src={imageSrc} height={120} width={228} />
       )}
       <div>
         <Typography.Text type="secondary">{title.slice(0, 25)}</Typography.Text>
@@ -33,7 +34,8 @@ export const ProductImageComponent: React.FC<PropsType> = ({
           ¥ {price} 起
         </Typography.Text>
       </div>
-    </div>
+    </Link>
+    // </div>
   );
 };
 export const ProductImage = withRouter(ProductImageComponent);
