@@ -1,7 +1,7 @@
 import React from "react";
 import styles from "./App.module.css";
 import { BrowserRouter, Route, Switch } from "react-router-dom";
-import { HomePage } from "./pages";
+import { HomePage, SignInPage, RegisterPage, DetailPage } from "./pages";
 
 function App() {
   return (
@@ -11,7 +11,9 @@ function App() {
         <Switch>
           <Route exact path="/" component={HomePage} />
           <Route path="/home" component={HomePage} />
-          <Route path="/signin" render={() => <div>Sign In</div>} />
+          <Route path="/signin" component={SignInPage} />
+          <Route path="/register" component={RegisterPage} />
+          <Route path="/detail/:id" component={DetailPage} />
           <Route path="**" render={() => <div>404 Page Not Found</div>} />
         </Switch>
       </BrowserRouter>
