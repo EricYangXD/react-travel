@@ -3,13 +3,15 @@ import logo from "../../assets/logo.svg";
 import styles from "./Header.module.css";
 import { Layout, Typography, Input, Menu, Button, Dropdown } from "antd";
 import { GlobalOutlined } from "@ant-design/icons";
-import { useLocation, useHistory, useParams, useRouteMatch } from "react-router-dom";
+import { useLocation, useParams, useHref, useNavigate, useNavigation, useBeforeUnload } from "react-router-dom";
 
 export const Header: React.FC = () => {
   // const location = useLocation();
-  const history = useHistory();
+  // const history = useHistory();
   // const { path, url } = useRouteMatch();
   // const { id } = useParams<{ id: string }>();
+
+  const navigate = useNavigate();
 
   return (
     <>
@@ -19,26 +21,24 @@ export const Header: React.FC = () => {
           <Typography.Text style={{ marginRight: 15 }}>旅游让生活更幸福</Typography.Text>
           <Dropdown.Button
             style={{ display: "contents" }}
-            overlay={
-              <Menu
-                items={[
-                  { key: "1", label: "中文" },
-                  { key: "2", label: "English" },
-                ]}
-              />
-            }
+            menu={{
+              items: [
+                { key: "1", label: "中文" },
+                { key: "2", label: "English" },
+              ],
+            }}
             icon={<GlobalOutlined />}>
             语言
           </Dropdown.Button>
           <Button.Group className={styles["button-group"]}>
-            <Button onClick={() => history.push("/register")}>注册</Button>
-            <Button onClick={() => history.push("/signin")}>登陆</Button>
+            <Button onClick={() => navigate("/register")}>注册</Button>
+            <Button onClick={() => navigate("/signin")}>登陆</Button>
           </Button.Group>
         </div>
       </div>
       <div className={styles["app-header"]}>
         <Layout.Header className={styles["main-header"]}>
-          <span onClick={() => history.push("/")}>
+          <span onClick={() => navigate("/")}>
             <img src={logo} alt="logo" className={styles["App-logo"]} />
             <Typography.Title level={3} className={styles.title}>
               慕课旅游网
