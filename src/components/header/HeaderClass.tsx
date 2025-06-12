@@ -5,74 +5,47 @@ import { Layout, Typography, Input, Menu, Button, Dropdown, message, MenuProps }
 import { GlobalOutlined } from "@ant-design/icons";
 // import { useLocation, useParams, useHref, useNavigate, useNavigation, useBeforeUnload } from "react-router-dom";
 import withRouter, { RouteComponentProps } from "../../utils/withRouter";
-import store from "../../redux/store";
-import { LanguageState } from "../../redux/reducers/language/languageReducer";
+import store, { RootState } from "../../redux/store";
+// import { LanguageState } from "../../redux/reducers/language/languageReducer";
 import { changeLanguageActionCreator } from "../../redux/reducers/language/languageActions";
 import { WithTranslation, withTranslation } from "react-i18next";
+import { connect } from "react-redux";
+import { Dispatch } from "redux";
 
-interface HeaderState extends LanguageState {}
-// {
-//   language: "zh" | "en";
-//   languageList: { name: string; code: string }[];
-// }
+// interface HeaderState extends LanguageState {}
 
-class HeaderComponent extends React.Component<RouteComponentProps & WithTranslation, HeaderState> {
-  constructor(props: RouteComponentProps & WithTranslation) {
-    super(props);
+const mapStateToProps = (state: RootState) => {
+  return {
+    language: state.language,
+    languageList: state.languageList,
+  };
+};
 
-    // 初始化state
-    const storeState = store.getState();
+const mapDispatchToProps = (dispatch: Dispatch) => {
+  return {
+    changeLanguage: (lang: "zh" | "en") => {
+      const action = changeLanguageActionCreator(lang);
+      dispatch(action as any);
+    },
+  };
+};
 
-    this.state = {
-      language: storeState.language,
-      languageList: storeState.languageList,
-    };
-    // 订阅store
-    store.subscribe(() => {
-      const storeState = store.getState();
-      this.setState({
-        language: storeState.language,
-        // languageList: storeState.languageList,
-      });
-    });
-  }
+type PropsType = RouteComponentProps &
+  WithTranslation &
+  ReturnType<typeof mapStateToProps> &
+  ReturnType<typeof mapDispatchToProps>;
 
-  // menuClickHandler = (e: React.MouseEvent<HTMLButtonElement>) => {
-  //   console.log(e);
-  //   // this.setState({
-  //   //   language: e.key,
-  //   // });
-  // };
-
-  // menuClickHandler = (e) => {
-  //   console.log(e);
-  //   const action = {
-  //     type: "change_language",
-  //     payload: e.key,
-  //   };
-  //   store.dispatch(action);
-  // };
-
-  // handleButtonClick = (e: React.MouseEvent<HTMLButtonElement>) => {
-  //   message.info("Click on left button.");
-  //   console.log("click left button", e);
-  // };
-
+class HeaderComponent extends React.Component<PropsType> {
   handleMenuClick: MenuProps["onClick"] = (e) => {
-    message.info("Click on menu item. " + e.key);
-    // this.setState({ language: e.key as "zh" | "en" });
-    // const actionType = "CHANGE_LANGUAGE";
-    const action = changeLanguageActionCreator(e.key as "zh" | "en");
-    // const action = {
-    //   type: actionType,
-    //   payload: e.key as "zh" | "en",
-    // };
-    store.dispatch(action);
+    // message.info("Click on menu item. " + e.key);
+    // const action = changeLanguageActionCreator(e.key as "zh" | "en");
+    // store.dispatch(action);
+    this.props.changeLanguage(e.key as "zh" | "en");
   };
 
   render(): React.ReactNode {
     const { navigate, t } = this.props;
-    const { language, languageList } = this.state;
+    const { language, languageList } = this.props;
 
     return (
       <>
@@ -89,16 +62,6 @@ class HeaderComponent extends React.Component<RouteComponentProps & WithTranslat
                 })),
                 onClick: this.handleMenuClick,
               }}
-              // onClick={this.handleButtonClick}
-              // trigger={["click", "hover"]}
-              // overlay={
-              //   <Menu
-              //     onClick={this.menuClickHandler}
-              //     items={this.state.languageList.map((l) => {
-              //       return { key: l.code, label: l.name };
-              //     })}
-              //   />
-              // }
               icon={<GlobalOutlined />}>
               {language === "zh" ? "中文" : "English"}
             </Dropdown.Button>
@@ -146,4 +109,4 @@ class HeaderComponent extends React.Component<RouteComponentProps & WithTranslat
   }
 }
 
-export const HeaderClass = withTranslation()(withRouter(HeaderComponent));
+export const HeaderClass = connect(mapStateToProps, mapDispatchToProps)(withTranslation()(withRouter(HeaderComponent)));
