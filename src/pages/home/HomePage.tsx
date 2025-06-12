@@ -15,8 +15,8 @@ class HomePageComponent extends React.Component<RouteComponentProps & WithTransl
     const { t } = this.props;
     return (
       <>
-        {/* <Header /> */}
-        <HeaderClass />
+        <Header />
+        {/* <HeaderClass /> */}
         {/* content area */}
         <div className={styles["page-content"]}>
           <Row style={{ marginTop: 20 }}>
