@@ -1,6 +1,6 @@
 import React from "react";
 import styles from "./Cooperation.module.css";
-import { Image, Divider, Typography, Row, Col } from "antd";
+import { Divider, Typography, Row, Col } from "antd";
 
 import company1 from "../../assets/images/facebook-807588_640.png";
 import company2 from "../../assets/images/follow-826033_640.png";
@@ -9,7 +9,7 @@ import company4 from "../../assets/images/microsoft-80658_640.png";
 
 export const Cooperation: React.FC = () => {
   return (
-    <div>
+    <div className={styles.cooperation}>
       <Divider orientation="left">
         <Typography.Title level={3}>合作企业</Typography.Title>
       </Divider>

@@ -1,10 +1,16 @@
 import { LanguageActionTypes } from "./reducers/language/languageActions";
-import { createStore, applyMiddleware } from "redux";
+import { createStore, applyMiddleware, combineReducers } from "redux";
 import thunk from "redux-thunk";
 
-import { languageReducer, LanguageState } from "./reducers";
+import { languageReducer, LanguageState, recommendReducer } from "./reducers";
 
-const store = createStore<LanguageState, LanguageActionTypes>(languageReducer);
+const rootReducer = combineReducers({
+  language: languageReducer,
+  recommend: recommendReducer,
+});
+
+const store = createStore(rootReducer);
+// const store = createStore<LanguageState, LanguageActionTypes>(rootReducer);
 
 export type RootState = ReturnType<typeof store.getState>;
 
