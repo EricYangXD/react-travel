@@ -4,6 +4,7 @@ import styles from "./Header.module.css";
 import { Layout, Typography, Input, Menu, Button, Dropdown } from "antd";
 import { GlobalOutlined } from "@ant-design/icons";
 import { useLocation, useParams, useHref, useNavigate, useNavigation, useBeforeUnload } from "react-router-dom";
+import { useTranslation, WithTranslation, withTranslation } from "react-i18next";
 
 export const Header: React.FC = () => {
   // const location = useLocation();
@@ -12,13 +13,14 @@ export const Header: React.FC = () => {
   // const { id } = useParams<{ id: string }>();
 
   const navigate = useNavigate();
+  const { t } = useTranslation();
 
   return (
     <>
       {/* top-header */}
       <div className={styles["top-header"]}>
         <div className={styles.inner}>
-          <Typography.Text style={{ marginRight: 15 }}>旅游让生活更幸福</Typography.Text>
+          <Typography.Text style={{ marginRight: 15 }}>{t("header.slogan")}</Typography.Text>
           <Dropdown.Button
             style={{ display: "contents" }}
             menu={{

@@ -7,11 +7,12 @@ import sideImage1 from "../../assets/images/sider_2019_02-04.png";
 import sideImage2 from "../../assets/images/sider_2019_02-04-2.png";
 import sideImage3 from "../../assets/images/sider_2019_12-09.png";
 import withRouter, { RouteComponentProps } from "../../utils/withRouter";
+import { withTranslation, WithTranslation } from "react-i18next";
 
 // 演示在类组件中使用redux
-class HomePageComponent extends React.Component<RouteComponentProps> {
+class HomePageComponent extends React.Component<RouteComponentProps & WithTranslation> {
   render() {
-    console.log(this.props);
+    const { t } = this.props;
     return (
       <>
         {/* <Header /> */}
@@ -29,7 +30,7 @@ class HomePageComponent extends React.Component<RouteComponentProps> {
           <ProductCollection
             title={
               <Typography.Title level={3} type="warning">
-                爆款推荐
+                {t("home_page.hot_recommended")}
               </Typography.Title>
             }
             sideImage={sideImage1}
@@ -37,7 +38,7 @@ class HomePageComponent extends React.Component<RouteComponentProps> {
           <ProductCollection
             title={
               <Typography.Title level={3} type="danger">
-                新品上市
+                {t("home_page.new_arrival")}
               </Typography.Title>
             }
             sideImage={sideImage2}
@@ -45,7 +46,7 @@ class HomePageComponent extends React.Component<RouteComponentProps> {
           <ProductCollection
             title={
               <Typography.Title level={3} type="success">
-                国内游推荐
+                {t("home_page.domestic_travel")}
               </Typography.Title>
             }
             sideImage={sideImage3}
@@ -58,4 +59,4 @@ class HomePageComponent extends React.Component<RouteComponentProps> {
   }
 }
 
-export const HomePage = withRouter(HomePageComponent);
+export const HomePage = withTranslation()(withRouter(HomePageComponent));
