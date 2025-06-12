@@ -6,7 +6,8 @@ import { GlobalOutlined } from "@ant-design/icons";
 // import { useLocation, useParams, useHref, useNavigate, useNavigation, useBeforeUnload } from "react-router-dom";
 import withRouter, { RouteComponentProps } from "../../utils/withRouter";
 import store from "../../redux/store";
-import { LanguageState } from "../../redux/reducers/languageReducer";
+import { LanguageState } from "../../redux/reducers/language/languageReducer";
+import { changeLanguageActionCreator } from "../../redux/reducers/language/languageActions";
 import { WithTranslation, withTranslation } from "react-i18next";
 
 interface HeaderState extends LanguageState {}
@@ -60,12 +61,12 @@ class HeaderComponent extends React.Component<RouteComponentProps & WithTranslat
   handleMenuClick: MenuProps["onClick"] = (e) => {
     message.info("Click on menu item. " + e.key);
     // this.setState({ language: e.key as "zh" | "en" });
-    const actionType = "CHANGE_LANGUAGE";
-    // const action = changeLanguageActionCreator();
-    const action = {
-      type: actionType,
-      payload: e.key as "zh" | "en",
-    };
+    // const actionType = "CHANGE_LANGUAGE";
+    const action = changeLanguageActionCreator(e.key as "zh" | "en");
+    // const action = {
+    //   type: actionType,
+    //   payload: e.key as "zh" | "en",
+    // };
     store.dispatch(action);
   };
 

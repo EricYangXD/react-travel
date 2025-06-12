@@ -1,14 +1,9 @@
-import i18n from "../../i18n/config";
-import { CHANGE_LANGUAGE } from "../actions";
+import i18n from "../../../i18n/config";
+import { CHANGE_LANGUAGE, LanguageActionTypes } from "./languageActions";
 
 export interface LanguageState {
   language: "zh" | "en";
   languageList: { name: string; code: string }[];
-}
-
-export interface LanguageAction {
-  type: string;
-  payload: string;
 }
 
 const initState: LanguageState = {
@@ -19,7 +14,7 @@ const initState: LanguageState = {
   ],
 };
 
-export const languageReducer = (state: LanguageState = initState, action: LanguageAction) => {
+export const languageReducer = (state: LanguageState = initState, action: LanguageActionTypes) => {
   console.log(state, action);
   switch (action.type) {
     case CHANGE_LANGUAGE:

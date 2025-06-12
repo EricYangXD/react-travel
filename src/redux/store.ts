@@ -1,8 +1,9 @@
+import { LanguageActionTypes } from "./reducers/language/languageActions";
 import { createStore, applyMiddleware } from "redux";
 import thunk from "redux-thunk";
 
-import { languageReducer, LanguageState, LanguageAction } from "./reducers";
+import { languageReducer, LanguageState } from "./reducers";
 
-const store = createStore<LanguageState, LanguageAction>(languageReducer);
+const store = createStore<LanguageState, LanguageActionTypes>(languageReducer);
 
 export default store;
