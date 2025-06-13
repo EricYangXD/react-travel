@@ -13,6 +13,7 @@ import { connect } from "react-redux";
 import { Dispatch } from "redux";
 import { RootState } from "../../redux/store";
 import {
+  fetchDataActionCreator,
   fetchRecommendFailureActionCreator,
   fetchRecommendStartActionCreator,
   fetchRecommendSuccessActionCreator,
@@ -26,20 +27,23 @@ const mapStateToProps = (state: RootState) => {
   };
 };
 
-const mapDispatchToProps = (dispatch: Dispatch) => {
+const mapDispatchToProps = (dispatch) => {
   return {
-    fetchStart: () => {
-      const action = fetchRecommendStartActionCreator();
-      dispatch(action as any);
+    fetchData: () => {
+      dispatch(fetchDataActionCreator());
     },
-    fetchSuccess: (data: any) => {
-      const action = fetchRecommendSuccessActionCreator(data);
-      dispatch(action as any);
-    },
-    fetchFailure: (error: string) => {
-      const action = fetchRecommendFailureActionCreator(error);
-      dispatch(action as any);
-    },
+    // fetchStart: () => {
+    //   const action = fetchRecommendStartActionCreator();
+    //   dispatch(action as any);
+    // },
+    // fetchSuccess: (data: any) => {
+    //   const action = fetchRecommendSuccessActionCreator(data);
+    //   dispatch(action as any);
+    // },
+    // fetchFailure: (error: string) => {
+    //   const action = fetchRecommendFailureActionCreator(error);
+    //   dispatch(action as any);
+    // },
   };
 };
 
@@ -50,22 +54,25 @@ type PropsType = RouteComponentProps &
 
 // 演示在类组件中使用redux
 class HomePageComponent extends React.Component<PropsType> {
-  async componentDidMount() {
-    this.props.fetchStart();
-    try {
-      const { data } = await axios.get("http://82.157.43.234:8080/api/productCollections", {
-        headers: {
-          "Content-Type": "application/json",
-          "x-icode": "7B97B7D54876B967",
-        },
-      });
-      console.log(data);
-      this.props.fetchSuccess(data);
-    } catch (error) {
-      if (error instanceof Error) {
-        this.props.fetchFailure(error.message);
-      }
-    }
+  componentDidMount() {
+    // 使用redux-thunk
+    this.props.fetchData();
+    // 不使用redux-thunk
+    // this.props.fetchStart();
+    // try {
+    //   const { data } = await axios.get("http://82.157.43.234:8080/api/productCollections", {
+    //     headers: {
+    //       "Content-Type": "application/json",
+    //       "x-icode": "7B97B7D54876B967",
+    //     },
+    //   });
+    //   console.log(data);
+    //   this.props.fetchSuccess(data);
+    // } catch (error) {
+    //   if (error instanceof Error) {
+    //     this.props.fetchFailure(error.message);
+    //   }
+    // }
   }
 
   render() {

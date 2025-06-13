@@ -9,7 +9,7 @@ const rootReducer = combineReducers({
   recommend: recommendReducer,
 });
 
-const store = createStore(rootReducer);
+const store = createStore(rootReducer, applyMiddleware(thunk));
 // const store = createStore<LanguageState, LanguageActionTypes>(rootReducer);
 
 export type RootState = ReturnType<typeof store.getState>;
