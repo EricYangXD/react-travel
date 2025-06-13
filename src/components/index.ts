@@ -4,3 +4,4 @@ export * from "./sideMenu";
 export * from "./carousel";
 export * from "./productCollection";
 export * from "./cooperation";
+export * from "./productIntro";
