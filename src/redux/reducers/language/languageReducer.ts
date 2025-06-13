@@ -18,7 +18,7 @@ export const languageReducer = (state: LanguageState = initState, action: Langua
   console.log(state, action);
   switch (action.type) {
     case CHANGE_LANGUAGE:
-      i18n.changeLanguage(action.payload); // 这样是不标准的，因为reducer是不应该有副作用的，应该使用中间件
+      // i18n.changeLanguage(action.payload); // 这样是不标准的，因为reducer是不应该有副作用的，应该使用中间件
       return { ...state, language: action.payload as "zh" | "en" };
     default:
       return state;
