@@ -1,10 +1,14 @@
 import React, { useState, useEffect } from "react";
 import { useParams } from "react-router-dom";
-import { Col, Row, Spin, DatePicker, Space, Typography, Divider, Anchor, Menu } from "antd";
+import { Col, Row, Spin, DatePicker, Typography, Divider, Anchor, Menu } from "antd";
 import axios from "axios";
 import { Footer, Header, ProductIntro, ProductComments } from "../../components";
 import styles from "./DetailPage.module.css";
 import { commentMockData } from "./mockup";
+
+import { productDetailSlice } from "../../redux/rtk/productDetail/slice";
+import { useSelector } from "../../redux/hooks";
+import { useDispatch } from "react-redux";
 
 type MatchParams = {
   id: string;
@@ -15,28 +19,50 @@ type MatchParams = {
 
 export const DetailPage: React.FC = () => {
   const { id } = useParams<MatchParams>();
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-  const [product, setProduct] = useState<any>(null);
+  // const [loading, setLoading] = useState(true);
+  // const [error, setError] = useState<string | null>(null);
+  // const [product, setProduct] = useState<any>(null);
+
+  const loading = useSelector((state) => state.productDetail.loading);
+  const error = useSelector((state) => state.productDetail.error);
+  const product = useSelector((state) => state.productDetail.data);
+  const dispatch = useDispatch();
 
   useEffect(() => {
+    console.log("=====================tetsttts========");
     const fetchData = async () => {
-      setLoading(true);
+      // setLoading(true);
+      dispatch(productDetailSlice.actions.fetchStart());
       try {
         const { data } = await axios.get(`/api/touristRoutes/${id}`);
         console.log(data);
-        setLoading(false);
-        setProduct(data);
+        dispatch(productDetailSlice.actions.fetchSuccess(data));
+        // setLoading(false);
+        // setProduct(data);
       } catch (error) {
-        setLoading(false);
-        setError(error instanceof Error ? error.message : "error");
+        // setLoading(false);
+        // setError(error instanceof Error ? error.message : "error");
+        dispatch(productDetailSlice.actions.fetchFailure(error instanceof Error ? error.message : "error"));
       }
     };
-    fetchData();
-  }, [id]);
+    if (id) {
+      fetchData();
+    }
+  }, [dispatch, id]);
 
-  if (loading) {
-    return <Spin style={{ margin: "100px auto", width: "100%" }} />;
+  if (loading || !product) {
+    return (
+      <Spin
+        size="large"
+        style={{
+          marginTop: 200,
+          marginBottom: 200,
+          marginLeft: "auto",
+          marginRight: "auto",
+          width: "100%",
+        }}
+      />
+    );
   }
 
   if (error) {
