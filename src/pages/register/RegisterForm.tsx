@@ -1,4 +1,6 @@
-import { Form, Input, Button, Checkbox } from "antd";
+import { Form, Input, Button, Checkbox, message } from "antd";
+import axios from "axios";
+import { useNavigate } from "react-router-dom";
 import styles from "./RegisterForm.module.css";
 
 const layout = {
@@ -10,8 +12,21 @@ const tailLayout = {
 };
 
 export const RegisterForm = () => {
-  const onFinish = (values: any) => {
+  const navigate = useNavigate();
+
+  const onFinish = async (values: any) => {
     console.log("Success:", values);
+    try {
+      const res = await axios.post("/auth/register", {
+        email: values.username,
+        password: values.password,
+        confirmPassword: values.confirm,
+      });
+      message.success(res.data.message);
+      navigate("/login");
+    } catch (error: any) {
+      message.error(error.response.data.message);
+    }
   };
 
   const onFinishFailed = (errorInfo: any) => {
