@@ -8,16 +8,17 @@ import sideImage2 from "../../assets/images/sider_2019_02-04-2.png";
 import sideImage3 from "../../assets/images/sider_2019_12-09.png";
 import withRouter, { RouteComponentProps } from "../../utils/withRouter";
 import { withTranslation, WithTranslation } from "react-i18next";
-import axios from "axios";
+// import axios from "axios";
 import { connect } from "react-redux";
-import { Dispatch } from "redux";
+// import { Dispatch } from "redux";
 import { RootState } from "../../redux/store";
 import {
   fetchDataActionCreator,
-  fetchRecommendFailureActionCreator,
-  fetchRecommendStartActionCreator,
-  fetchRecommendSuccessActionCreator,
+  // fetchRecommendFailureActionCreator,
+  // fetchRecommendStartActionCreator,
+  // fetchRecommendSuccessActionCreator,
 } from "../../redux/reducers/recommend/recommendActions";
+import { MainLayout } from "../../layouts/mainLayout";
 
 const mapStateToProps = (state: RootState) => {
   return {
@@ -87,8 +88,7 @@ class HomePageComponent extends React.Component<PropsType> {
     }
 
     return (
-      <>
-        <Header />
+      <MainLayout>
         {/* <HeaderClass /> */}
         {/* content area */}
         {productList.length > 0 && (
@@ -128,8 +128,7 @@ class HomePageComponent extends React.Component<PropsType> {
             <Cooperation />
           </div>
         )}
-        <Footer />
-      </>
+      </MainLayout>
     );
   }
 }

@@ -1,9 +1,9 @@
 import React from "react";
-
+import { UserLayout } from "../../layouts/userLayout";
 export const RegisterPage: React.FC = () => {
   return (
-    <div>
+    <UserLayout>
       <h1>Register Page</h1>
-    </div>
+    </UserLayout>
   );
 };

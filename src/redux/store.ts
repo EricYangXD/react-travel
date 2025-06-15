@@ -8,12 +8,14 @@ import { actionLog } from "./middleware/actionLog";
 import { changeLanguage } from "./middleware/changeLanguage";
 
 import { productDetailSlice } from "./rtk/productDetail/slice";
+import { productSearchSlice } from "./rtk/productSearch/slice";
 
 // 混合的写法：既有常规的reducer，也有rtk的reducer
 const rootReducer = combineReducers({
   language: languageReducer,
   recommend: recommendReducer,
   productDetail: productDetailSlice.reducer,
+  productSearch: productSearchSlice.reducer,
 });
 
 const store = configureStore({

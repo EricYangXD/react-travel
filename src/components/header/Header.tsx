@@ -63,7 +63,11 @@ export const Header: React.FC = () => {
               {t("header.title")}
             </Typography.Title>
           </span>
-          <Input.Search placeholder={t("header.search_placeholder")} className={styles["search-input"]} />
+          <Input.Search
+            placeholder={t("header.search_placeholder")}
+            className={styles["search-input"]}
+            onSearch={(keyword) => navigate("/search/" + keyword)}
+          />
         </Layout.Header>
         <Menu
           mode={"horizontal"}

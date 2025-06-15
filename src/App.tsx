@@ -1,7 +1,7 @@
 import React from "react";
 import styles from "./App.module.css";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
-import { HomePage, SignInPage, RegisterPage, DetailPage, NotFoundPage } from "./pages";
+import { HomePage, SignInPage, RegisterPage, DetailPage, NotFoundPage, SearchPage } from "./pages";
 
 function App() {
   return (
@@ -15,6 +15,7 @@ function App() {
           <Route path="/register" element={<RegisterPage />} />
           <Route path="/detail/:id" element={<DetailPage />} />
           {/* <Route path={"/detail/:id" as const}>{(match) => <DetailPage id={match.params.id} />}</Route> */}
+          <Route path="/search/:keyword" element={<SearchPage />} />
           <Route path="**" element={<NotFoundPage />} />
         </Routes>
       </BrowserRouter>
