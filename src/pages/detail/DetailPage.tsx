@@ -6,8 +6,8 @@ import { Footer, Header, ProductIntro, ProductComments } from "../../components"
 import styles from "./DetailPage.module.css";
 import { commentMockData } from "./mockup";
 
-import { productDetailSlice } from "../../redux/rtk/productDetail/slice";
-import { useSelector } from "../../redux/hooks";
+import { productDetailSlice, getProductDetail } from "../../redux/rtk/productDetail/slice";
+import { useSelector, useAppDispatch } from "../../redux/hooks";
 import { useDispatch } from "react-redux";
 
 type MatchParams = {
@@ -26,28 +26,31 @@ export const DetailPage: React.FC = () => {
   const loading = useSelector((state) => state.productDetail.loading);
   const error = useSelector((state) => state.productDetail.error);
   const product = useSelector((state) => state.productDetail.data);
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
 
   useEffect(() => {
-    console.log("=====================tetsttts========");
-    const fetchData = async () => {
-      // setLoading(true);
-      dispatch(productDetailSlice.actions.fetchStart());
-      try {
-        const { data } = await axios.get(`/api/touristRoutes/${id}`);
-        console.log(data);
-        dispatch(productDetailSlice.actions.fetchSuccess(data));
-        // setLoading(false);
-        // setProduct(data);
-      } catch (error) {
-        // setLoading(false);
-        // setError(error instanceof Error ? error.message : "error");
-        dispatch(productDetailSlice.actions.fetchFailure(error instanceof Error ? error.message : "error"));
-      }
-    };
     if (id) {
-      fetchData();
+      // 这里要在store和hooks中对类型做适配，类似useSelector的类型适配
+      dispatch(getProductDetail(id));
     }
+
+    //   // setLoading(true);
+    //   dispatch(productDetailSlice.actions.fetchStart());
+    //   try {
+    //     const { data } = await axios.get(`/api/touristRoutes/${id}`);
+    //     console.log(data);
+    //     dispatch(productDetailSlice.actions.fetchSuccess(data));
+    //     // setLoading(false);
+    //     // setProduct(data);
+    //   } catch (error) {
+    //     // setLoading(false);
+    //     // setError(error instanceof Error ? error.message : "error");
+    //     dispatch(productDetailSlice.actions.fetchFailure(error instanceof Error ? error.message : "error"));
+    //   }
+    // };
+    // if (id) {
+    //   fetchData();
+    // }
   }, [dispatch, id]);
 
   if (loading || !product) {

@@ -16,9 +16,17 @@ const rootReducer = combineReducers({
   productDetail: productDetailSlice.reducer,
 });
 
-const store = createStore(rootReducer, applyMiddleware(thunk, actionLog, changeLanguage));
+const store = configureStore({
+  reducer: rootReducer,
+  middleware: (getDefaultMiddleware) => getDefaultMiddleware().concat(actionLog, changeLanguage),
+  devTools: true,
+});
+// const store = createStore(rootReducer, applyMiddleware(thunk, actionLog, changeLanguage));
 // const store = createStore<LanguageState, LanguageActionTypes>(rootReducer);
 
+// 适配类型
 export type RootState = ReturnType<typeof store.getState>;
+
+export type AppDispatch = typeof store.dispatch;
 
 export default store;
