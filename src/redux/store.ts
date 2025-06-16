@@ -9,6 +9,7 @@ import { changeLanguage } from "./middleware/changeLanguage";
 
 import { productDetailSlice } from "./rtk/productDetail/slice";
 import { productSearchSlice } from "./rtk/productSearch/slice";
+import { userInfoSlice } from "./rtk/userInfo/slice";
 
 // 混合的写法：既有常规的reducer，也有rtk的reducer
 const rootReducer = combineReducers({
@@ -16,6 +17,7 @@ const rootReducer = combineReducers({
   recommend: recommendReducer,
   productDetail: productDetailSlice.reducer,
   productSearch: productSearchSlice.reducer,
+  userInfo: userInfoSlice.reducer,
 });
 
 const store = configureStore({
@@ -23,6 +25,7 @@ const store = configureStore({
   middleware: (getDefaultMiddleware) => getDefaultMiddleware().concat(actionLog, changeLanguage),
   devTools: true,
 });
+
 // const store = createStore(rootReducer, applyMiddleware(thunk, actionLog, changeLanguage));
 // const store = createStore<LanguageState, LanguageActionTypes>(rootReducer);
 
