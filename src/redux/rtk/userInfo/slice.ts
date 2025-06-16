@@ -37,7 +37,13 @@ export const getUserInfo = createAsyncThunk(
 export const userInfoSlice = createSlice({
   name: "userInfoSlice",
   initialState,
-  reducers: {},
+  reducers: {
+    logout: (state) => {
+      state.token = null;
+      state.error = null;
+      state.loading = false;
+    },
+  },
   extraReducers: {
     // 通过rtk自动映射类型
     [getUserInfo.pending.type]: (state) => {

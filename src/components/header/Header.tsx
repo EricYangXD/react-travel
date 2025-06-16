@@ -2,35 +2,53 @@ import React, { useEffect } from "react";
 import logo from "../../assets/logo.svg";
 import styles from "./Header.module.css";
 import { Layout, Typography, Input, Menu, Button, Dropdown } from "antd";
-import { GlobalOutlined } from "@ant-design/icons";
+import { GlobalOutlined, ShoppingCartOutlined } from "@ant-design/icons";
 import { useLocation, useParams, useHref, useNavigate, useNavigation, useBeforeUnload } from "react-router-dom";
 import { useTranslation, WithTranslation, withTranslation } from "react-i18next";
 // 自定义useSelector解耦，便于组件复用
 import { useSelector } from "../../redux/hooks";
 import { useDispatch } from "react-redux";
 import { changeLanguageActionCreator, ChangeLanguageAction } from "../../redux/reducers/language/languageActions";
+import { jwtDecode, JwtPayload as DefaultJwtPayload } from "jwt-decode";
+import { userInfoSlice } from "../../redux/rtk/userInfo/slice";
+
+interface JwtPayload extends DefaultJwtPayload {
+  username: string;
+}
 
 export const Header: React.FC = () => {
   // const location = useLocation();
   // const history = useHistory();
   // const { path, url } = useRouteMatch();
   // const { id } = useParams<{ id: string }>();
+  const [username, setUsername] = React.useState<string>("Eric");
 
   const navigate = useNavigate();
   const { t } = useTranslation();
 
   const language = useSelector((state) => state.language.language);
   const languageList = useSelector((state) => state.language.languageList);
+  const jwt = useSelector((state) => state.userInfo.token);
   const dispatch = useDispatch();
+
+  useEffect(() => {
+    if (jwt) {
+      const decoded = jwtDecode<JwtPayload>(jwt);
+      setUsername(decoded.username || "Eric");
+    }
+  }, [jwt]);
 
   const handleLanguageChange = (e: any) => {
     const action = changeLanguageActionCreator(e.key as "zh" | "en");
     dispatch(action as any);
   };
 
-  useEffect(() => {
-    console.log("language", language);
-  }, [language]);
+  const signOut = () => {
+    dispatch(userInfoSlice.actions.logout());
+    navigate("/home");
+    window.location.reload();
+  };
+
   return (
     <>
       {/* top-header */}
@@ -50,8 +68,24 @@ export const Header: React.FC = () => {
             {language === "zh" ? "语言" : "Language"}
           </Dropdown.Button>
           <Button.Group className={styles["button-group"]}>
-            <Button onClick={() => navigate("/register")}>{t("header.register")}</Button>
-            <Button onClick={() => navigate("/signin")}>{t("header.signin")}</Button>
+            {jwt ? (
+              <>
+                <span>
+                  {t("header.welcome")}
+                  <Typography.Text strong>{username}</Typography.Text>
+                </span>
+
+                <Button onClick={() => navigate("/shopping-cart")} icon={<ShoppingCartOutlined />}>
+                  {t("header.shoppingCart")}
+                </Button>
+                <Button onClick={signOut}>{t("header.logout")}</Button>
+              </>
+            ) : (
+              <>
+                <Button onClick={() => navigate("/register")}>{t("header.register")}</Button>
+                <Button onClick={() => navigate("/signin")}>{t("header.signin")}</Button>
+              </>
+            )}
           </Button.Group>
         </div>
       </div>
