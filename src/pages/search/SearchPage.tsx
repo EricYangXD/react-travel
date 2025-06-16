@@ -6,6 +6,7 @@ import styles from "./SearchPage.module.css";
 import { getProductSearch } from "../../redux/rtk/productSearch/slice";
 import { useSelector, useAppDispatch } from "../../redux/hooks";
 import { MainLayout } from "../../layouts/mainLayout";
+import { AnyAction } from "@reduxjs/toolkit";
 
 type MatchParams = {
   keyword: string;
@@ -23,7 +24,7 @@ export const SearchPage: React.FC = () => {
   useEffect(() => {
     console.log(keyword);
     if (keyword) {
-      dispatch(getProductSearch({ keyword, nextPage: 1, pageSize: 10 }));
+      dispatch(getProductSearch({ keyword, nextPage: 1, pageSize: 10 }) as unknown as AnyAction);
     }
   }, [dispatch, keyword, location]);
 
@@ -34,7 +35,7 @@ export const SearchPage: React.FC = () => {
           keyword,
           nextPage,
           pageSize,
-        })
+        }) as any
       );
     }
   };

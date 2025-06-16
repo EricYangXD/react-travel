@@ -35,7 +35,7 @@ export const SignInForm = () => {
       getUserInfo({
         email: values.username,
         password: values.password,
-      })
+      }) as any
     );
   };
 

@@ -31,7 +31,7 @@ export const DetailPage: React.FC = () => {
   useEffect(() => {
     if (id) {
       // 这里要在store和hooks中对类型做适配，类似useSelector的类型适配
-      dispatch(getProductDetail(id));
+      dispatch(getProductDetail(id) as any);
     }
 
     //   // setLoading(true);

@@ -19,14 +19,14 @@ const initialState: ProductSearchState = {
 export const getProductSearch = createAsyncThunk(
   "productSearch/getProductSearch",
   async (
-    paramaters: {
+    params: {
       keyword: string;
       pageSize: number | string;
       nextPage: number | string;
     },
     thunkAPI
   ) => {
-    const { keyword, pageSize, nextPage } = paramaters;
+    const { keyword, pageSize, nextPage } = params;
     let url = `/api/touristRoutes?pageSize=${pageSize}&pageNumber=${nextPage}`;
     if (keyword) {
       url += `&keyword=${keyword}`;

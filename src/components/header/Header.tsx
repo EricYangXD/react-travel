@@ -46,7 +46,7 @@ export const Header: React.FC = () => {
   const signOut = () => {
     dispatch(userInfoSlice.actions.logout());
     navigate("/home");
-    window.location.reload();
+    // window.location.reload();
   };
 
   return (

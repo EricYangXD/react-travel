@@ -2,6 +2,9 @@ import { LanguageActionTypes } from "./reducers/language/languageActions";
 import { createStore, applyMiddleware } from "redux"; // combineReducers
 import thunk from "redux-thunk";
 import { combineReducers, configureStore } from "@reduxjs/toolkit"; // 这里的combineReducers完全兼容redux
+// 添加持久化
+import { persistStore, persistReducer } from "redux-persist";
+import storage from "redux-persist/lib/storage"; // defaults to localStorage for web
 
 import { languageReducer, LanguageState, recommendReducer } from "./reducers";
 import { actionLog } from "./middleware/actionLog";
@@ -20,11 +23,22 @@ const rootReducer = combineReducers({
   userInfo: userInfoSlice.reducer,
 });
 
+const persistConfig = {
+  key: "root",
+  storage,
+  whitelist: ["language", "userInfo"], // 只持久化language
+};
+
+const persistedReducer = persistReducer(persistConfig, rootReducer);
+
 const store = configureStore({
-  reducer: rootReducer,
-  middleware: (getDefaultMiddleware) => getDefaultMiddleware().concat(actionLog, changeLanguage),
+  reducer: persistedReducer, // rootReducer,
+  middleware: (getDefaultMiddleware) => [...getDefaultMiddleware(), actionLog, changeLanguage],
+  // middleware: (getDefaultMiddleware) => getDefaultMiddleware().concat(actionLog, changeLanguage),
   devTools: true,
 });
+
+export const persistor = persistStore(store);
 
 // const store = createStore(rootReducer, applyMiddleware(thunk, actionLog, changeLanguage));
 // const store = createStore<LanguageState, LanguageActionTypes>(rootReducer);
@@ -34,4 +48,9 @@ export type RootState = ReturnType<typeof store.getState>;
 
 export type AppDispatch = typeof store.dispatch;
 
-export default store;
+const newStore = {
+  store,
+  persistor,
+};
+
+export default newStore;
