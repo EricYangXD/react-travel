@@ -13,6 +13,7 @@ import { changeLanguage } from "./middleware/changeLanguage";
 import { productDetailSlice } from "./rtk/productDetail/slice";
 import { productSearchSlice } from "./rtk/productSearch/slice";
 import { userInfoSlice } from "./rtk/userInfo/slice";
+import { shoppingCartSlice } from "./rtk/shoppingCart/slice";
 
 // 混合的写法：既有常规的reducer，也有rtk的reducer
 const rootReducer = combineReducers({
@@ -21,6 +22,7 @@ const rootReducer = combineReducers({
   productDetail: productDetailSlice.reducer,
   productSearch: productSearchSlice.reducer,
   userInfo: userInfoSlice.reducer,
+  shoppingCart: shoppingCartSlice.reducer,
 });
 
 const persistConfig = {
