@@ -1,7 +1,15 @@
 import React from "react";
 import styles from "./App.module.css";
-import { BrowserRouter, Route, Routes } from "react-router-dom";
-import { HomePage, SignInPage, RegisterPage, DetailPage, NotFoundPage, SearchPage } from "./pages";
+import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
+import { HomePage, SignInPage, RegisterPage, DetailPage, NotFoundPage, SearchPage, ShoppingCartPage } from "./pages";
+import { useSelector } from "./redux/hooks";
+
+// 私有路由？其实就是个权限校验？
+const PrivateRoute = ({ children }: { children: React.ReactNode }) => {
+  const jwt = useSelector((state) => state.userInfo.token);
+
+  return jwt ? <>{children}</> : <Navigate to="/signin" />;
+};
 
 function App() {
   return (
@@ -16,7 +24,15 @@ function App() {
           <Route path="/detail/:id" element={<DetailPage />} />
           {/* <Route path={"/detail/:id" as const}>{(match) => <DetailPage id={match.params.id} />}</Route> */}
           <Route path="/search/:keyword" element={<SearchPage />} />
-          <Route path="**" element={<NotFoundPage />} />
+          <Route
+            path="/shopping-cart"
+            element={
+              <PrivateRoute>
+                <ShoppingCartPage />
+              </PrivateRoute>
+            }
+          />
+          <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </BrowserRouter>
     </div>
