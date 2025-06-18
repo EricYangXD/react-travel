@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { useParams } from "react-router-dom";
-import { Col, Row, Spin, DatePicker, Typography, Divider, Anchor, Menu } from "antd";
+import { Col, Row, Spin, DatePicker, Typography, Divider, Anchor, Menu, Button } from "antd";
 import axios from "axios";
 import { Footer, Header, ProductIntro, ProductComments } from "../../components";
 import styles from "./DetailPage.module.css";
@@ -9,6 +9,9 @@ import { MainLayout } from "../../layouts/mainLayout";
 import { productDetailSlice, getProductDetail } from "../../redux/rtk/productDetail/slice";
 import { useSelector, useAppDispatch } from "../../redux/hooks";
 import { useDispatch } from "react-redux";
+import { addShoppingCartItem } from "../../redux/rtk/shoppingCart/slice";
+import { ShoppingCartOutlined } from "@ant-design/icons";
+import { useTranslation } from "react-i18next";
 
 type MatchParams = {
   id: string;
@@ -26,7 +29,11 @@ export const DetailPage: React.FC = () => {
   const loading = useSelector((state) => state.productDetail.loading);
   const error = useSelector((state) => state.productDetail.error);
   const product = useSelector((state) => state.productDetail.data);
+
+  const jwt = useSelector((state) => state.userInfo.token);
+  const shoppingCartLoading = useSelector((state) => state.shoppingCart.loading);
   const dispatch = useAppDispatch();
+  const { t } = useTranslation();
 
   useEffect(() => {
     if (id) {
@@ -52,6 +59,12 @@ export const DetailPage: React.FC = () => {
     //   fetchData();
     // }
   }, [dispatch, id]);
+
+  const handleAddToCart = () => {
+    if (jwt) {
+      dispatch(addShoppingCartItem({ touristRouteId: product.id, jwt }) as any);
+    }
+  };
 
   if (loading) {
     return (
@@ -98,6 +111,10 @@ export const DetailPage: React.FC = () => {
                     getPopupContainer={(triggerNode) => triggerNode.parentNode as HTMLElement}
                     style={{ marginTop: 20 }}
                   />
+                  <Button style={{ marginLeft: 20 }} onClick={handleAddToCart} type="primary">
+                    <ShoppingCartOutlined />
+                    {t("header.add_to_cart")}
+                  </Button>
                 </div>
               </Col>
             </Row>

@@ -1,7 +1,7 @@
 import React, { useEffect } from "react";
 import logo from "../../assets/logo.svg";
 import styles from "./Header.module.css";
-import { Layout, Typography, Input, Menu, Button, Dropdown } from "antd";
+import { Layout, Typography, Input, Menu, Button, Dropdown, Badge } from "antd";
 import { GlobalOutlined, ShoppingCartOutlined } from "@ant-design/icons";
 import { useLocation, useParams, useHref, useNavigate, useNavigation, useBeforeUnload } from "react-router-dom";
 import { useTranslation, WithTranslation, withTranslation } from "react-i18next";
@@ -29,6 +29,10 @@ export const Header: React.FC = () => {
   const language = useSelector((state) => state.language.language);
   const languageList = useSelector((state) => state.language.languageList);
   const jwt = useSelector((state) => state.userInfo.token);
+
+  const shoppingCartItems = useSelector((state) => state.shoppingCart.items);
+  const shoppingCartLoading = useSelector((state) => state.shoppingCart.loading);
+
   const dispatch = useDispatch();
 
   useEffect(() => {
@@ -54,19 +58,24 @@ export const Header: React.FC = () => {
       {/* top-header */}
       <div className={styles["top-header"]}>
         <div className={styles.inner}>
-          <Typography.Text style={{ marginRight: 15 }}>{t("header.slogan")}</Typography.Text>
-          <Dropdown.Button
-            style={{ display: "contents" }}
-            menu={{
-              items: languageList.map((item) => ({
-                key: item.code,
-                label: item.name,
-              })),
-              onClick: handleLanguageChange,
-            }}
-            icon={<GlobalOutlined />}>
-            {language === "zh" ? "语言" : "Language"}
-          </Dropdown.Button>
+          <div>
+            <Typography.Text style={{ marginRight: 15 }} type="danger" strong>
+              {t("header.slogan")}
+            </Typography.Text>
+            <Dropdown.Button
+              style={{ display: "contents" }}
+              menu={{
+                items: languageList.map((item) => ({
+                  key: item.code,
+                  label: item.name,
+                })),
+                onClick: handleLanguageChange,
+              }}
+              icon={<GlobalOutlined />}>
+              {language === "zh" ? "语言" : "Language"}
+            </Dropdown.Button>
+          </div>
+
           <Button.Group className={styles["button-group"]}>
             {jwt ? (
               <>
@@ -74,11 +83,19 @@ export const Header: React.FC = () => {
                   {t("header.welcome")}
                   <Typography.Text strong>{username}</Typography.Text>
                 </span>
-
-                <Button onClick={() => navigate("/shopping-cart")} icon={<ShoppingCartOutlined />}>
-                  {t("header.shoppingCart")}
+                <Badge size="small" count={shoppingCartItems.length}>
+                  <Button
+                    style={{ marginLeft: 20 }}
+                    onClick={() => navigate("/shopping-cart")}
+                    icon={<ShoppingCartOutlined />}
+                    loading={shoppingCartLoading}>
+                    {t("header.shoppingCart")}
+                    {shoppingCartItems.length}
+                  </Button>
+                </Badge>
+                <Button onClick={signOut} style={{ marginLeft: 20 }}>
+                  {t("header.logout")}
                 </Button>
-                <Button onClick={signOut}>{t("header.logout")}</Button>
               </>
             ) : (
               <>

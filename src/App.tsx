@@ -1,8 +1,9 @@
-import React from "react";
+import React, { useEffect } from "react";
 import styles from "./App.module.css";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import { HomePage, SignInPage, RegisterPage, DetailPage, NotFoundPage, SearchPage, ShoppingCartPage } from "./pages";
-import { useSelector } from "./redux/hooks";
+import { useSelector, useAppDispatch } from "./redux/hooks";
+import { getShoppingCart } from "./redux/rtk/shoppingCart/slice";
 
 // 私有路由？其实就是个权限校验？
 const PrivateRoute = ({ children }: { children: React.ReactNode }) => {
@@ -12,6 +13,15 @@ const PrivateRoute = ({ children }: { children: React.ReactNode }) => {
 };
 
 function App() {
+  const dispatch = useAppDispatch();
+  const jwt = useSelector((state) => state.userInfo.token);
+
+  useEffect(() => {
+    if (jwt) {
+      dispatch(getShoppingCart(jwt) as any);
+    }
+  }, [dispatch, jwt]);
+
   return (
     <div className={styles.App}>
       <BrowserRouter>
