@@ -4,18 +4,33 @@ import { MainLayout } from "../../layouts/mainLayout";
 import { Row, Col, Affix } from "antd";
 import { ProductList, PaymentCard } from "../../components";
 import { useSelector, useAppDispatch } from "../../redux/hooks";
-import { clearShoppingCartItem } from "../../redux/rtk/shoppingCart/slice";
+import { clearShoppingCartItem, checkout } from "../../redux/rtk/shoppingCart/slice";
+import { useNavigate } from "react-router-dom";
 
 export const ShoppingCartPage: React.FC = (props) => {
   const shoppingCartLoading = useSelector((s) => s.shoppingCart.loading);
   const shoppingCartItems = useSelector((s) => s.shoppingCart.items);
   const jwt = useSelector((s) => s.userInfo.token);
   const dispatch = useAppDispatch();
+  const navigate = useNavigate();
 
   const clearShoppingCart = () => {
     if (jwt) {
       dispatch(clearShoppingCartItem({ jwt, itemIds: shoppingCartItems.map((s) => s.id) }) as any);
     }
+  };
+
+  const goToPayment = () => {
+    if (!jwt) {
+      navigate("/login");
+      return;
+    }
+    if (shoppingCartItems.length === 0) {
+      return;
+    }
+    dispatch(checkout(jwt) as any);
+    console.log("TODO");
+    navigate("/payment");
   };
 
   return (
@@ -38,9 +53,7 @@ export const ShoppingCartPage: React.FC = (props) => {
                 price={shoppingCartItems
                   .map((s) => s.originalPrice * (s.discountPresent || 1))
                   .reduce((acc, cur) => acc + cur, 0)}
-                onCheckout={() => {
-                  console.log("TODO");
-                }}
+                onCheckout={goToPayment}
               />
             </div>
           </Affix>
