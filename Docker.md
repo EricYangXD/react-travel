@@ -97,3 +97,40 @@ docker 镜像加速：`docker.1ms.run/`。
 
 1. 指定镜像源`docker pull ubuntu --registry-mirror=https://registry.dockermirror.com`
 2. 直接使用 Registry：`docker pull registry.dockermirror.com/ubuntu`
+
+## 上阿里云
+
+用到的是 ECS 服务和容器镜像服务。
+
+1. 先创建 ecs 实例 8G 运行 centos7，安装 docker 并启动。
+2. 开通启用容器镜像服务，找到镜像加速器，按教程配置好并重启 docker。
+3. 然后在本地创建镜像 docker build，并检查一下。
+4. 在阿里云容器镜像服务中创建镜像仓库并登录`docker login --username=zzz registry.cn-hangzhou.aliyuncs.com`，
+5. 然后给本地镜像打一个 tag，`docker tag [imageId/imageName:tag] registry.cn-hangzhou.aliyuncs.com/xxx/xxx:version`
+6. 把本地镜像推送到阿里云镜像仓库。`docker push registry.cn-hangzhou.aliyuncs.com/xxx/xxx:version`
+7. 回到阿里云镜像仓库查看镜像。
+8. 最后进入 ECS 服务器，按之前本地的步骤创建并启动容器。只不过镜像不是在本地构建的了，而是拉取的阿里云镜像仓库中的镜像。
+9. 要配置 ecs 示例的安全组，开放 80（或指定） 端口，才能访问 nginx。
+
+```bash
+yum update
+yum install epel-release -y
+yum clean all
+yum list
+```
+
+```bash
+
+```
+
+```bash
+
+```
+
+```bash
+
+```
+
+```bash
+
+```
