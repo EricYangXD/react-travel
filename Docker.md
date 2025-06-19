@@ -52,3 +52,27 @@ docker start {容器ID}
 #如果容器已经被创建，我们想要修改容器的重启策略
 docker update --restart always {容器ID}
 ```
+
+## 手动启动 Nginx Steps
+
+docker 镜像加速：`docker.1ms.run/`。
+
+1. `docker pull centos:latest`
+2. `docker images`
+3. 启动并进入容器：`docker run -p 3000:80 --name travel-webapp -i -t docker.1ms.run/centos:7 /bin/bash`
+4. 下载 Nginx：`rpm -ivh http://nginx.org/packages/centos/7/noarch/RPMS/nginx-release-centos-7-0.el7.ngx.noarch.rpm`
+5. 安装 Nginx`yum install -y nginx`
+6. 替换 CentOS 基础源：否则 nginx 安装失败
+   ```bash
+   cd /etc/yum.repos.d/
+   mv CentOS-Base.repo CentOS-Base.repo.bak
+   curl -O http://mirrors.aliyun.com/repo/Centos-7.repo
+   mv Centos-7.repo CentOS-Base.repo
+   yum clean all && yum makecache
+   ```
+7. 启动 Nginx：`nginx`
+
+## 编写.Dockerfile
+
+1. ``
+2. ``
