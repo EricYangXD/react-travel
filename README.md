@@ -29,6 +29,15 @@ Your app is ready to be deployed!
 
 See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
 
+#### run on local server
+
+1. RUN `npm i serve -g`
+2. RUN `serve -s build`/`serve -s build -l 8080`
+
+#### run on docker
+
+TODO
+
 ### `npm run eject`
 
 **Note: this is a one-way operation. Once you `eject`, you can’t go back!**
