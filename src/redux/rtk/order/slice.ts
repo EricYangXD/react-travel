@@ -8,7 +8,7 @@ interface OrderState {
   currentOrder: any;
 }
 
-const initialState: ProducOrderStatetDetailState = {
+const initialState: OrderState = {
   loading: false,
   error: null,
   currentOrder: null,

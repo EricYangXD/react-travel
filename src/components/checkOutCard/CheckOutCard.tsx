@@ -23,6 +23,8 @@ const columns: ColumnsType<OrderItem> = [
     title: "价格",
     dataIndex: "amount",
     key: "amount",
+    width: 120,
+    align: "right",
   },
 ];
 
@@ -52,7 +54,7 @@ export const CheckOutCard: React.FC<PropsType> = ({ loading, order, onCheckout }
 
   return (
     <Card
-      style={{ width: 600, marginTop: 50 }}
+      style={{ minWidth: 600, marginTop: 50 }}
       actions={[
         order && order.state === "Completed" ? (
           <Button

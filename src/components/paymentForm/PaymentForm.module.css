@@ -2,3 +2,29 @@
   margin: 50px !important;
   max-width: 400px;
 }
+
+.payment-form-container {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  margin: 50px;
+  margin-top: 100px;
+}
+
+.payment-form {
+  display: flex;
+  flex-direction: column;
+}
+.payment-form > .ant-form-item {
+  margin: 0 0 10px 0;
+}
+
+.payment-form input {
+  width: 200px;
+  margin: 4px;
+  padding: 4px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  box-sizing: border-box;
+}
