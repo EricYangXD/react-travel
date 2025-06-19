@@ -74,5 +74,26 @@ docker 镜像加速：`docker.1ms.run/`。
 
 ## 编写.Dockerfile
 
-1. ``
-2. ``
+参考 Dockerfile 文件，分阶段编译。
+
+## 构建镜像
+
+1. 默认使用当前目录下的 Dockerfile:`docker build -t react-travel-webapp:version .`
+2. 使用指定目录下的 Dockerfile:`docker build -t react-travel-webapp:version -f /path/to/Dockerfile .`
+
+## 运行容器
+
+`docker run -p 3000:80 --name react-travel-webapp -d react-travel-webapp`
+
+## 查看正在运行的容器
+
+`docker ps`/`docker container ls`
+
+## 停止容器
+
+`docker stop react-travel-webapp`/`docker stop containerId`
+
+## 拉取镜像
+
+1. 指定镜像源`docker pull ubuntu --registry-mirror=https://registry.dockermirror.com`
+2. 直接使用 Registry：`docker pull registry.dockermirror.com/ubuntu`
