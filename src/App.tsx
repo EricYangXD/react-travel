@@ -1,15 +1,42 @@
 import React, { useEffect } from "react";
 import styles from "./App.module.css";
-import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
-import { HomePage, SignInPage, RegisterPage, DetailPage, NotFoundPage, SearchPage, ShoppingCartPage } from "./pages";
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from "react-router-dom";
+import {
+  HomePage,
+  SignInPage,
+  RegisterPage,
+  DetailPage,
+  NotFoundPage,
+  SearchPage,
+  ShoppingCartPage,
+  PlaceOrderPage,
+} from "./pages";
 import { useSelector, useAppDispatch } from "./redux/hooks";
 import { getShoppingCart } from "./redux/rtk/shoppingCart/slice";
+// import { Redirect } from "react-router-dom";
 
 // 私有路由？其实就是个权限校验？
 const PrivateRoute = ({ children }: { children: React.ReactNode }) => {
   const jwt = useSelector((state) => state.userInfo.token);
 
   return jwt ? <>{children}</> : <Navigate to="/signin" />;
+};
+// const PrivateRoute = ({ component, isAuthenticated, ...rest }) => {
+//   const routeComponent = (props) => {
+//     return isAuthenticated ? React.createElement(component, props) : <Navigate to="/signin" />;
+//   };
+//   return <Route {...rest} element={routeComponent} />;
+// };
+
+export const RequireAuth: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const jwt = useSelector((state) => state.userInfo.token);
+  const location = useLocation();
+
+  if (!jwt) {
+    // 跳转登录页，并带上返回路径
+    return <Navigate to="/signin" state={{ from: location }} replace />;
+  }
+  return <>{children}</>;
 };
 
 function App() {
@@ -39,6 +66,14 @@ function App() {
             element={
               <PrivateRoute>
                 <ShoppingCartPage />
+              </PrivateRoute>
+            }
+          />
+          <Route
+            path="/payment"
+            element={
+              <PrivateRoute>
+                <PlaceOrderPage />
               </PrivateRoute>
             }
           />
